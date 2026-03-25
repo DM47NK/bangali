@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Outfit', sans-serif;
+    --font-display: 'Anek Bangla', sans-serif;
+
+    /* Neo-brutalism playful light theme */
+    --background: 60 30% 98%; /* Warm off-white */
+    --foreground: 0 0% 9%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    
+    --primary: 346 84% 61%; /* Hot Pink */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 182 100% 43%; /* Bright Cyan */
+    --secondary-foreground: 0 0% 9%;
+    
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 40%;
+    
+    --accent: 47 100% 50%; /* Electric Yellow */
+    --accent-foreground: 0 0% 9%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 9%; /* Black borders for brutalism */
+    --input: 0 0% 9%;
+    --ring: 0 0% 9%;
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Playful dark theme - dark purple base with neon accents */
+    --background: 260 50% 10%;
+    --foreground: 0 0% 98%;
+    
+    --card: 260 40% 15%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 260 40% 15%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 326 100% 64%; /* Neon Pink */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 182 100% 50%; /* Neon Cyan */
+    --secondary-foreground: 0 0% 9%;
+    
+    --muted: 260 20% 25%;
+    --muted-foreground: 260 20% 70%;
+    
+    --accent: 47 100% 55%; /* Neon Yellow */
+    --accent-foreground: 0 0% 9%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 98%;
+    --input: 0 0% 98%;
+    --ring: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white;
+    font-family: var(--font-sans);
+    /* Fun subtle dot pattern for background */
+    background-image: radial-gradient(hsl(var(--foreground) / 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .neo-shadow {
+    box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
+    transition: all 0.2s ease-in-out;
+  }
+  .neo-shadow:hover {
+    box-shadow: 6px 6px 0px 0px hsl(var(--foreground));
+    transform: translate(-2px, -2px);
+  }
+  .neo-shadow:active {
+    box-shadow: 0px 0px 0px 0px hsl(var(--foreground));
+    transform: translate(4px, 4px);
+  }
+  
+  .neo-shadow-sm {
+    box-shadow: 2px 2px 0px 0px hsl(var(--foreground));
+  }
+}
